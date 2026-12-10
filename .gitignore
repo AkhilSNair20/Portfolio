@@ -1,0 +1,31 @@
+# ============================================================
+# PRIVACY GUARD — files listed here are NEVER uploaded to GitHub
+# ============================================================
+
+# Secrets and API keys
+.env
+.env.*
+
+# Personal documents (resumes, IDs, certificates, notes)
+# If we ever WANT a public resume download on the site, we will add
+# a cleaned-up copy on purpose with an explicit "!" exception below.
+*.pdf
+*.doc
+*.docx
+_private/
+# The ONE public CV the site offers for download (user approved, phone included, 2026-12-10)
+!assets/cv/Akhil-S-Nair-CV.pdf
+
+# Temporary screenshots / recordings Claude makes while checking animations
+_review/
+
+# Claude's working notes and settings: stay on this computer, not public
+CLAUDE.md
+.claude/
+
+# Clutter from Windows / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+node_modules/

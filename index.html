@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akhil S Nair · Product, Marketing &amp; AI</title>
+  <meta name="description" content="Akhil S Nair turns market insight into products, go-to-market plans and AI-powered workflows. Product Manager based in Bengaluru.">
+  <meta name="theme-color" content="#04070f">
+
+  <!-- Link preview (LinkedIn, WhatsApp, X, Slack...).
+       TODO after Vercel deploy: make og:url and og:image FULL addresses, e.g. https://<domain>/assets/og-image.jpg -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Akhil S Nair · Product, Marketing & AI">
+  <meta property="og:description" content="I turn market insight into products, go-to-market plans and AI-powered workflows.">
+  <meta property="og:image" content="assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Akhil S Nair: illustrated portrait with the line 'I turn market insight into products, go-to-market plans and AI-powered workflows.'">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+
+  <!-- Fonts: Anton (big display), Manrope (body), JetBrains Mono (small labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Decide BEFORE the page paints whether to play the loading screen
+       (only on the first visit of a browsing session, never for reduced-motion users). -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce) d.classList.add('is-loading'); // plays on every visit (short, and a click skips it)
+      } catch (e) {}
+      // Safety net: if the animation code never starts, show the page anyway.
+      setTimeout(function () { if (!window.__heroReady) d.classList.remove('js', 'is-loading'); }, 4000);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ============ LOADING SCREEN (first visit only) ============ -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__bg"></div>
+    <div class="loader__center">
+      <div class="loader__glow"></div>
+      <!-- a 3D coin: front = face, back = name, thin layered edge (built by main.js) -->
+      <div class="loader__badge">
+        <div class="coin">
+          <div class="coin__edge"></div>
+          <div class="coin__face coin__front"><img src="assets/images/avatar/akhil-badge.webp" width="192" height="192" alt=""></div>
+          <div class="coin__face coin__back"><span>AKHIL</span></div>
+        </div>
+      </div>
+      <p class="loader__name"><span>Akhil S Nair</span></p>
+      <p class="loader__role mono-text">Product · Marketing · AI</p>
+    </div>
+    <p class="loader__hint mono-text">Click to skip</p>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR (mouse/trackpad only) ============ -->
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-label="Introduction">
+
+      <!-- Left: the big "stage" with waves, name and avatar -->
+      <div class="stage" data-stage>
+        <canvas class="waves" data-waves aria-hidden="true"></canvas>
+        <div class="stage__glow" aria-hidden="true"></div>
+
+        <a class="brand" href="#top" aria-label="Akhil S Nair, back to top">
+          <span class="badge brand__badge"><img src="assets/images/avatar/akhil-badge.webp" width="192" height="192" alt=""></span>
+          <span class="brand__name">Akhil S Nair</span>
+        </a>
+
+        <h1 class="name" aria-label="Akhil S Nair: product, marketing and AI">
+          <span class="name__inner" aria-hidden="true">AKHIL</span>
+        </h1>
+
+        <figure class="avatar" data-avatar>
+          <div class="avatar__float">
+            <picture>
+              <!-- light WebP (87 KB) for modern browsers; PNG only as a fallback for very old ones -->
+              <source srcset="assets/images/avatar/akhil-avatar.webp" type="image/webp">
+              <img src="assets/images/avatar/akhil-avatar.png" width="864" height="1152" fetchpriority="high"
+                   alt="Illustrated portrait of Akhil in a navy blazer and glasses">
+            </picture>
+          </div>
+        </figure>
+
+        <div class="stage__foot">
+          <p class="eyebrow mono-text" data-intro><span class="eyebrow__line"></span>Product · Marketing · AI</p>
+          <div class="cta" data-intro>
+            <a class="btn btn--solid" href="#work" data-magnetic>
+              View my work
+              <span class="btn__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+            </a>
+            <a class="btn btn--ghost" href="#contact" data-magnetic>Get in touch</a>
+          </div>
+          <div class="brands" data-intro>
+            <p class="brands__label mono-text">Brands I've worked with</p>
+            <ul class="brands__row">
+              <li title="Yealink: Product Manager for the portfolio"><img src="assets/images/logos/logo-yealink.webp" alt="Yealink" width="568" height="120" style="--h:18px"></li>
+              <li title="MAXHUB: B2B sales, demos and training"><img src="assets/images/logos/logo-maxhub.webp" alt="MAXHUB" width="818" height="120" style="--h:14px"></li>
+              <li title="Himalaya Wellness: marketing internship"><img src="assets/images/logos/logo-himalaya.webp" alt="" width="139" height="120" style="--h:20px"><span>Himalaya</span></li>
+              <li title="The Hindu Group: live research project"><img src="assets/images/logos/logo-the-hindu.webp" alt="The Hindu" width="991" height="120" style="--h:13px"></li>
+              <li title="Manipal Digital: product strategy project"><img src="assets/images/logos/logo-manipal-digital.webp" alt="Manipal Digital" width="391" height="120" style="--h:26px"></li>
+              <li title="ViswaSanthi Foundation: Google Ad Grants campaign"><img src="assets/images/logos/logo-viswasanthi.webp" alt="" width="155" height="115" style="--h:26px"><span>ViswaSanthi</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: intro panel -->
+      <aside class="panel">
+        <nav class="nav" aria-label="Primary" data-intro>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="https://www.linkedin.com/in/akhilsnair2079" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <p class="intro">
+          Hi, I'm <em>Akhil</em>. I turn market insight into products, go-to-market plans and
+          <span class="hl">AI-powered workflows.</span>
+        </p>
+
+        <ul class="stats" aria-label="Highlights">
+          <li data-intro><strong>₹70L</strong><span>in B2B sales closed</span></li>
+          <li data-intro><strong>300+</strong><span>people surveyed for live research</span></li>
+          <li data-intro><strong>200+</strong><span>daily mentions analysed by my AI</span></li>
+        </ul>
+
+        <div class="card" data-intro>
+          <p class="mono-text">Résumé</p>
+          <p class="card__name">Akhil S Nair</p>
+          <p class="card__role">Product Manager · Shree Info Systems<br>MBA Marketing · T. A. Pai Management Institute</p>
+          <a class="btn btn--solid btn--block" href="assets/cv/Akhil-S-Nair-CV.pdf" download="Akhil-S-Nair-CV.pdf" data-magnetic>
+            Download CV
+            <span class="btn__icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M3 6l4 4 4-4M2 12h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <p class="card__note mono-text">PDF · 2 pages · <a href="assets/cv/Akhil-S-Nair-CV.pdf" target="_blank" rel="noopener">view in browser</a></p>
+        </div>
+
+        <p class="status" data-intro><span class="status__dot"></span>Open to PMM, PM &amp; AI roles · Bengaluru</p>
+      </aside>
+    </section>
+
+    <!-- ============ SELECTED WORK ============ -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <header class="work__head">
+        <div>
+          <p class="mono-text work__kicker"><span class="eyebrow__line"></span>Selected work</p>
+          <h2 class="work__title" id="work-title"><span class="work__title-text">Selected work</span><sup>(06)</sup></h2>
+        </div>
+        <p class="work__lead">Six projects where I turned research, data and AI into decisions people could act on.</p>
+      </header>
+
+      <div class="work-list">
+
+        <!-- 01 · PerceptiFlow AI -->
+        <article class="work-card" style="--i:0">
+          <div class="work-card__inner">
+            <div class="work-card__info">
+              <div class="work-card__top"><span class="mono-text">01 / 06</span><span class="mono-text work-card__kind">AI automation</span></div>
+              <h3 class="work-card__title">PerceptiFlow AI</h3>
+              <p class="work-card__sub">An AI workflow that reads what Reddit says about a brand, every single day.</p>
+              <p class="work-card__desc">I built an n8n workflow that collects 200–300+ product mentions a day, uses OpenAI to tag each one for sentiment, themes and purchase intent, and feeds a live Looker Studio dashboard. Trends, issue spikes and trust drivers show up on their own, with no manual reporting.</p>
+              <ul class="tags" aria-label="Tools"><li>n8n</li><li>OpenAI</li><li>Looker Studio</li><li>Automation</li></ul>
+              <div class="work-card__metric"><strong>15 min</strong><span>dashboard auto-refresh, replacing manual reporting</span></div>
+              <p class="mono-text work-card__meta">Builder · Jul – Aug 2025</p>
+            </div>
+            <div class="viz" data-viz="flow" aria-hidden="true">
+              <svg viewBox="0 0 420 300">
+                <g class="flow__lines">
+                  <path d="M85 112 H125"/><path d="M195 112 H235"/><path d="M305 112 H345"/>
+                  <path class="flow__branch" d="M270 140 C270 175 80 170 80 205"/>
+                  <path class="flow__branch" d="M270 140 C270 175 210 170 210 205"/>
+                  <path class="flow__branch" d="M270 140 C270 175 350 170 350 205"/>
+                </g>
+                <g class="flow__pulses"><circle r="3" cx="85" cy="112"/><circle r="3" cx="195" cy="112"/><circle r="3" cx="305" cy="112"/></g>
+                <g class="flow__node"><rect x="15" y="84" width="70" height="56" rx="12"/><text x="50" y="116" class="t-node">Reddit</text><text x="50" y="158" class="t-sub">mentions</text></g>
+                <g class="flow__node"><rect x="125" y="84" width="70" height="56" rx="12"/><text x="160" y="116" class="t-node">n8n</text><text x="160" y="158" class="t-sub">workflow</text></g>
+                <g class="flow__node flow__node--ai"><rect x="235" y="84" width="70" height="56" rx="12"/><text x="270" y="116" class="t-node">OpenAI</text></g>
+                <g class="flow__node"><rect x="345" y="84" width="70" height="56" rx="12"/><text x="380" y="116" class="t-node">Looker</text><text x="380" y="158" class="t-sub">dashboard</text></g>
+                <g class="flow__chip"><rect x="30" y="205" width="100" height="28" rx="14"/><text x="80" y="223">sentiment</text></g>
+                <g class="flow__chip"><rect x="168" y="205" width="84" height="28" rx="14"/><text x="210" y="223">themes</text></g>
+                <g class="flow__chip"><rect x="290" y="205" width="120" height="28" rx="14"/><text x="350" y="223">purchase intent</text></g>
+                <g class="flow__refresh" transform="translate(150 268)">
+                  <g class="flow__spin"><path d="M0 -7 A7 7 0 1 1 -7 0" /><path d="M-7 0 l-3 -4 M-7 0 l4 -3"/></g>
+                  <text x="16" y="4" class="t-sub" text-anchor="start">auto-refresh · every 15 min</text>
+                </g>
+              </svg>
+            </div>
+            <div class="work-card__shade"></div>
+          </div>
+        </article>
+
+        <!-- 02 · The Hindu -->
+        <article class="work-card" style="--i:1">
+          <div class="work-card__inner">
+            <div class="work-card__info">
+              <div class="work-card__top"><span class="mono-text">02 / 06</span><span class="mono-text work-card__kind">Consumer research</span></div>
+              <h3 class="work-card__title">The Hindu in School</h3>
+              <p class="work-card__sub">Why do schools subscribe? A live study for The Hindu Group.</p>
+              <p class="work-card__desc">As team leader, I designed a mixed-method study across Chennai: 24 in-depth interviews and a 300+ person survey. K-means clustering and behavioural modelling revealed distinct reader segments, which I presented to senior leadership, including the Managing Director, through interactive Power BI dashboards.</p>
+              <ul class="tags" aria-label="Skills"><li>Research design</li><li>K-means</li><li>Power BI</li><li>Storytelling</li></ul>
+              <div class="work-card__metric"><strong>3</strong><span>distinct reader segments uncovered</span></div>
+              <p class="mono-text work-card__meta">Team leader · BrandScan '25 · Oct 2025 – Jan 2026</p>
+            </div>
+            <div class="viz" data-viz="clusters" aria-hidden="true">
+              <svg viewBox="0 0 420 300">
+                <g class="clusters__axes"><path d="M30 265 H400"/><path d="M30 265 V25"/></g>
+                <g class="clusters__dots"></g>
+                <g class="clusters__labels">
+                  <text x="110" y="52">Segment 1</text><text x="315" y="45">Segment 2</text><text x="215" y="160">Segment 3</text>
+                </g>
+                <text x="215" y="290" class="t-sub">24 interviews · 300+ survey responses · K-means</text>
+              </svg>
+            </div>
+            <div class="work-card__shade"></div>
+          </div>
+        </article>
+
+        <!-- 03 · Himalaya -->
+        <article class="work-card" style="--i:2">
+          <div class="work-card__inner">
+            <div class="work-card__info">
+              <div class="work-card__top"><span class="mono-text">03 / 06</span><span class="mono-text work-card__kind">Market research</span></div>
+              <h3 class="work-card__title">Himalaya Wellness</h3>
+              <p class="work-card__sub">Finding the real reason doctors were hesitating.</p>
+              <p class="work-card__desc">I surveyed and visited 100+ healthcare professionals, then analysed the data in Excel and Power BI. Awareness was healthy at 50%, but prescriptions were held back by naming overlap between the syrup and tablet formats. I turned that insight into rebranding, positioning and promotion recommendations for senior leadership.</p>
+              <ul class="tags" aria-label="Skills"><li>Primary research</li><li>Excel</li><li>Power BI</li><li>7Ps</li></ul>
+              <div class="work-card__metric"><strong>50%</strong><span>awareness, held back by a naming problem</span></div>
+              <p class="mono-text work-card__meta">Marketing intern · Apr – May 2025</p>
+            </div>
+            <div class="viz" data-viz="donut" aria-hidden="true">
+              <svg viewBox="0 0 420 300">
+                <circle class="donut__track" cx="125" cy="135" r="72"/>
+                <circle class="donut__arc" cx="125" cy="135" r="72" pathLength="100"/>
+                <text x="125" y="140" class="t-big donut__num">50%</text>
+                <text x="125" y="162" class="t-sub">aware</text>
+                <text x="125" y="250" class="t-sub">100+ doctors surveyed</text>
+                <g class="venn">
+                  <circle class="venn__a" cx="282" cy="135" r="50"/>
+                  <circle class="venn__b" cx="338" cy="135" r="50"/>
+                  <text x="262" y="139" class="t-node">Syrup</text>
+                  <text x="360" y="139" class="t-node">Tablet</text>
+                  <text x="310" y="142" class="t-q">?</text>
+                </g>
+                <text x="310" y="250" class="t-sub">naming overlap → hesitation</text>
+              </svg>
+            </div>
+            <div class="work-card__shade"></div>
+          </div>
+        </article>
+
+        <!-- 04 · Manipal Digital -->
+        <article class="work-card" style="--i:3">
+          <div class="work-card__inner">
+            <div class="work-card__info">
+              <div class="work-card__top"><span class="mono-text">04 / 06</span><span class="mono-text work-card__kind">Product strategy</span></div>
+              <h3 class="work-card__title">Manipal Digital</h3>
+              <p class="work-card__sub">Shaping a new product for the creative-operations market.</p>
+              <p class="work-card__desc">On a live consulting project, I benchmarked competitors across pre-media, post-production and CreativeOps, evaluated product–market fit and expansion opportunities, and presented a strategy deck covering the product concept, value proposition and go-to-market direction.</p>
+              <ul class="tags" aria-label="Skills"><li>Competitive analysis</li><li>Product–market fit</li><li>Value proposition</li><li>GTM</li></ul>
+              <div class="work-card__metric"><strong>3</strong><span>market ecosystems benchmarked into one GTM plan</span></div>
+              <p class="mono-text work-card__meta">Live consulting project · Nov 2025 – Jan 2026</p>
+            </div>
+            <div class="viz" data-viz="strategy" aria-hidden="true">
+              <svg viewBox="0 0 420 300">
+                <g class="strat__lines">
+                  <path d="M140 68 C180 68 175 150 193 150"/><path d="M140 150 H193"/><path d="M140 232 C180 232 175 150 193 150"/>
+                  <path d="M237 150 C255 150 250 70 275 70"/><path d="M237 150 H275"/><path d="M237 150 C255 150 250 230 275 230"/>
+                </g>
+                <g class="strat__in">
+                  <g><rect x="15" y="50" width="125" height="36" rx="18"/><text x="77" y="72">Pre-media</text></g>
+                  <g><rect x="15" y="132" width="125" height="36" rx="18"/><text x="77" y="154">Post-production</text></g>
+                  <g><rect x="15" y="214" width="125" height="36" rx="18"/><text x="77" y="236">CreativeOps</text></g>
+                </g>
+                <g class="strat__hub"><circle cx="215" cy="150" r="22"/><text x="215" y="154">PMF</text></g>
+                <g class="strat__out">
+                  <g><rect x="275" y="50" width="135" height="40" rx="10"/><text x="342" y="74">Product concept</text></g>
+                  <g><rect x="275" y="130" width="135" height="40" rx="10"/><text x="342" y="154">Value proposition</text></g>
+                  <g><rect x="275" y="210" width="135" height="40" rx="10"/><text x="342" y="234">GTM direction</text></g>
+                </g>
+              </svg>
+            </div>
+            <div class="work-card__shade"></div>
+          </div>
+        </article>
+
+        <!-- 05 · ViswaSanthi Foundation (Google Ad Grants) -->
+        <article class="work-card" style="--i:4">
+          <div class="work-card__inner">
+            <div class="work-card__info">
+              <div class="work-card__top"><span class="mono-text">05 / 06</span><span class="mono-text work-card__kind">Digital marketing</span></div>
+              <h3 class="work-card__title">ViswaSanthi Foundation</h3>
+              <p class="work-card__sub">Running Google Ad Grants campaigns for actor Mohanlal's charity.</p>
+              <p class="work-card__desc">I led a 10-person team in Google's Ad Grants Nonprofit Marketing Immersion, working directly with the foundation's senior team. We audited the website and Ads account, then restructured Search and Performance Max campaigns around the Annapoorna meal and clean-water appeals, targeting Kerala and Gulf-based Malayalis. Clicks more than doubled over the campaign.</p>
+              <ul class="tags" aria-label="Skills"><li>Google Ads</li><li>Ad Grants</li><li>Performance Max</li><li>GA4</li></ul>
+              <div class="work-card__metric"><strong>2.1×</strong><span>the clicks, after restructuring the campaigns</span></div>
+              <p class="mono-text work-card__meta">Team leader · Google Ad Grants Immersion · 2025</p>
+            </div>
+            <div class="viz" data-viz="ads" aria-hidden="true">
+              <svg viewBox="0 0 420 300">
+                <path class="ads__base" d="M25 240 H215"/>
+                <rect class="ads__bar ads__bar--pre" x="45" y="159" width="62" height="81" rx="8"/>
+                <rect class="ads__bar ads__bar--post" x="135" y="70" width="62" height="170" rx="8"/>
+                <text x="76" y="262" class="t-sub">before</text>
+                <text x="166" y="262" class="t-sub">after</text>
+                <text x="318" y="96" class="t-big ads__num">+110%</text>
+                <text x="318" y="118" class="t-sub">more clicks</text>
+                <g class="ads__chip"><rect x="250" y="148" width="136" height="28" rx="14"/><text x="318" y="166">Search</text></g>
+                <g class="ads__chip"><rect x="250" y="186" width="136" height="28" rx="14"/><text x="318" y="204">Performance Max</text></g>
+                <g class="ads__chip"><rect x="250" y="224" width="136" height="28" rx="14"/><text x="318" y="242">Kerala + Gulf</text></g>
+              </svg>
+            </div>
+            <div class="work-card__shade"></div>
+          </div>
+        </article>
+
+        <!-- 06 · Shree Info Systems -->
+        <article class="work-card" style="--i:5">
+          <div class="work-card__inner">
+            <div class="work-card__info">
+              <div class="work-card__top"><span class="mono-text">06 / 06</span><span class="mono-text work-card__kind">B2B growth</span></div>
+              <h3 class="work-card__title">MAXHUB &amp; Yealink</h3>
+              <p class="work-card__sub">Selling AV technology by translating features into business value.</p>
+              <p class="work-card__desc">At Shree Info Systems I generated ~₹70L in B2B sales through lead generation, field visits and solution selling, ran MAXHUB product demos and customer training, and managed key accounts and channel partners. Today, as Product Manager, I support partners and the sales team on the Yealink portfolio.</p>
+              <ul class="tags" aria-label="Skills"><li>B2B sales</li><li>Channel partners</li><li>Product demos</li><li>Key accounts</li></ul>
+              <div class="work-card__metric"><strong>₹70L</strong><span>in B2B sales across enterprise clients and partners</span></div>
+              <p class="mono-text work-card__meta">BDM → Product Manager · Jan 2026 – present</p>
+            </div>
+            <div class="viz viz--sales" data-viz="sales" aria-hidden="true">
+              <div class="sales">
+                <p class="sales__num" data-count="70">₹70L</p>
+                <p class="mono-text">B2B sales generated</p>
+                <ol class="sales__steps">
+                  <li>Leads</li><li>Field visits</li><li>Demos</li><li>Deals</li>
+                </ol>
+                <ul class="sales__chips"><li>MAXHUB</li><li>Yealink</li><li>Enterprise</li><li>Channel partners</li></ul>
+              </div>
+            </div>
+            <div class="work-card__shade"></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <p class="mono-text kicker" data-reveal><span class="eyebrow__line"></span>About</p>
+      <h2 class="about__statement" id="about-title" data-scrub-words>
+        I work where <em>customers</em>, <em>business</em> and <em>AI</em> meet: listening in the field,
+        finding the insight in the data, and building the workflow that acts on it.
+      </h2>
+
+      <div class="about__grid">
+        <div class="about__story">
+          <p data-reveal>I'm an MBA (Marketing) graduate from T. A. Pai Management Institute, now a Product Manager in B2B audio-visual technology in Bengaluru. I spent my first year at work in the field, meeting enterprise clients and channel partners, running demos and learning what actually makes people buy.</p>
+          <p data-reveal>Alongside that, I build. Research projects taught me to find the "why" behind the numbers. n8n, OpenAI and Claude let me turn those answers into workflows that run on their own. This website is one of them: I designed and built it with Claude Code.</p>
+          <ul class="facts">
+            <li data-reveal><strong>Top 16%</strong><span>TAPMI Achievers' Club: 87 of 546 MBA students</span></li>
+            <li data-reveal><strong>5</strong><span>languages: Malayalam, English, Hindi, Tamil &amp; Kannada</span></li>
+          </ul>
+        </div>
+
+        <div class="about__timeline">
+          <h3 class="mono-text">Experience</h3>
+          <ol class="timeline">
+            <li><span class="mono-text">Nov 2026 – now</span><strong>Product Manager</strong><span>Shree Info Systems · Yealink portfolio</span></li>
+            <li><span class="mono-text">Jan – Nov 2026</span><strong>Business Development Manager</strong><span>Shree Info Systems · MAXHUB AV solutions</span></li>
+            <li><span class="mono-text">Apr – May 2025</span><strong>Marketing Intern</strong><span>Himalaya Wellness Company</span></li>
+          </ol>
+          <h3 class="mono-text">Education</h3>
+          <ol class="timeline">
+            <li><span class="mono-text">2024 – 2026</span><strong>MBA, Marketing</strong><span>T. A. Pai Management Institute</span></li>
+            <li><span class="mono-text">2020 – 2023</span><strong>Bachelor of Business Administration</strong><span>Christ Nagar College · 8th rank, Semester 2, University of Kerala</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="recog">
+        <h3 class="mono-text">Recognition</h3>
+        <ul class="recog__list">
+          <li><span class="recog__n mono-text">01</span><span class="recog__title">Dr. Ramdas Pai Merit Scholarship</span><span class="recog__meta">TAPMI · Category I · 2025</span></li>
+          <li><span class="recog__n mono-text">02</span><span class="recog__title">Global Management Challenge finalist</span><span class="recog__meta">Top 9–32 of 900 teams · 2025</span></li>
+          <li><span class="recog__n mono-text">03</span><span class="recog__title">5th of 1,089: "Beat the Street"</span><span class="recog__meta">Avartan, IIM Mumbai · 2023</span></li>
+          <li><span class="recog__n mono-text">04</span><span class="recog__title">4th place: Horizonlink</span><span class="recog__meta">IIM Rohtak · Starlink India strategy · 2024</span></li>
+          <li><span class="recog__n mono-text">05</span><span class="recog__title">Microsoft Certified: Power BI</span><span class="recog__meta">Data analysis &amp; visualisation · 2024</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Toolkit marquee: two rows sliding in opposite directions -->
+    <div class="marquee" aria-label="Tools and skills">
+      <div class="marquee__row">
+        <div class="marquee__track" data-dir="1">
+          <span>Power BI</span><i></i><span class="o">n8n</span><i></i><span>Claude</span><i></i><span class="o">OpenAI</span><i></i><span>Looker Studio</span><i></i><span class="o">Excel</span><i></i><span>HubSpot</span><i></i><span class="o">Google Ads</span><i></i><span>Canva</span><i></i>
+          <span aria-hidden="true">Power BI</span><i></i><span class="o" aria-hidden="true">n8n</span><i></i><span aria-hidden="true">Claude</span><i></i><span class="o" aria-hidden="true">OpenAI</span><i></i><span aria-hidden="true">Looker Studio</span><i></i><span class="o" aria-hidden="true">Excel</span><i></i><span aria-hidden="true">HubSpot</span><i></i><span class="o" aria-hidden="true">Google Ads</span><i></i><span aria-hidden="true">Canva</span><i></i>
+        </div>
+      </div>
+      <div class="marquee__row">
+        <div class="marquee__track" data-dir="-1">
+          <span class="o">Market research</span><i></i><span>Positioning</span><i></i><span class="o">Go-to-market</span><i></i><span>Product demos</span><i></i><span class="o">Sales enablement</span><i></i><span>Data storytelling</span><i></i>
+          <span class="o" aria-hidden="true">Market research</span><i></i><span aria-hidden="true">Positioning</span><i></i><span class="o" aria-hidden="true">Go-to-market</span><i></i><span aria-hidden="true">Product demos</span><i></i><span class="o" aria-hidden="true">Sales enablement</span><i></i><span aria-hidden="true">Data storytelling</span><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__stage">
+        <canvas class="contact__waves" data-waves-contact aria-hidden="true"></canvas>
+        <p class="mono-text kicker kicker--center" data-reveal><span class="eyebrow__line"></span>Contact<span class="eyebrow__line"></span></p>
+        <h2 class="contact__title" id="contact-title">Let's build<br>what's next.</h2>
+        <p class="contact__lead" data-reveal>Hiring for product marketing, product or AI roles? I'd love to talk.</p>
+        <div class="contact__actions" data-reveal>
+          <a class="btn btn--solid btn--lg" href="https://www.linkedin.com/in/akhilsnair2079" data-email data-magnetic>
+            Email me
+            <span class="btn__icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <button class="btn btn--ghost btn--lg" type="button" data-copy-email data-magnetic hidden>Copy email</button>
+          <a class="btn btn--ghost btn--lg" href="https://www.linkedin.com/in/akhilsnair2079" target="_blank" rel="noopener" data-magnetic>LinkedIn ↗</a>
+        </div>
+        <p class="status contact__status" data-reveal><span class="status__dot"></span>Bengaluru, India · <span data-local-time>IST</span> IST</p>
+      </div>
+
+      <footer class="footer">
+        <span>© 2026 Akhil S Nair</span>
+        <span>Designed &amp; built with Claude Code</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Libraries (exact versions pinned) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <!-- Our code -->
+  <script src="js/waves.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/work.js" defer></script>
+  <script src="js/about.js" defer></script>
+</body>
+</html>
