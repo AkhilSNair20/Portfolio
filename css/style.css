@@ -470,8 +470,6 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 /* =========================================================
    ABOUT
    ========================================================= */
-.kicker { display: flex; align-items: center; gap: 12px; color: var(--accent-2); margin-bottom: 22px; }
-.kicker--center { justify-content: center; }
 .about { max-width: 1440px; margin: 0 auto; padding: clamp(90px, 12vw, 170px) clamp(20px, 3vw, 40px) 40px; }
 .about__statement {
   max-width: 1180px;
@@ -563,15 +561,16 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 .contact__waves { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
 .contact__title {
   font-family: var(--f-display); font-weight: 400;
-  font-size: clamp(3.6rem, 11.5vw, 11rem); line-height: .9; letter-spacing: .005em;
+  font-size: clamp(2.9rem, 11.5vw, 11rem); line-height: .9; letter-spacing: .005em;  /* small min so "on your team." stays on one line on phones */
 }
-.contact__title .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .05em; }
+/* extra room below each word so letters that dip below the line (y, g, p) are not clipped; the negative margin keeps line spacing the same */
+.contact__title .word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .2em; margin-bottom: -.15em; }
 .contact__title .ch, .contact__title:not(.is-split) {
   background: linear-gradient(180deg, #ffffff 0%, #cfe0ff 55%, var(--accent-2) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.contact__title .ch { display: inline-block; }
-.contact__lead { max-width: 520px; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: #b6c6e4; }
+.contact__title .ch { display: inline-block; padding-bottom: .15em; margin-bottom: -.15em; }  /* gradient must reach the tail of the y */
+.contact__lead { max-width: 520px; text-wrap: balance; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: #b6c6e4; }
 .contact__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
 .btn--lg { padding: 16px 18px 16px 26px; font-size: 1.05rem; }
 .btn--lg.btn--ghost { padding: 16px 26px; }
