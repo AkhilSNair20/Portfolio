@@ -26,6 +26,18 @@
   placeIntro();
   if (small.addEventListener) small.addEventListener('change', placeIntro);
 
+  // ---------- Small menu: slides in when you scroll back up, so nobody gets stuck mid-page ----------
+  const dock = document.createElement('nav');
+  dock.className = 'dock'; dock.setAttribute('aria-label', 'Quick menu');
+  dock.innerHTML = '<a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>';
+  document.body.appendChild(dock);
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    const y = window.scrollY; if (Math.abs(y - lastY) < 8) return;
+    const past = $('#work').getBoundingClientRect().top < window.innerHeight * .3, end = $('#contact').getBoundingClientRect().top < window.innerHeight * .5;
+    dock.classList.toggle('is-on', y < lastY && past && !end); lastY = y;
+  }, { passive: true });
+
   // ---------- Reduced motion: calm, fully visible page ----------
   if (reduce) { d.classList.remove('js', 'is-loading'); setupCursor(); return; }
 
@@ -88,6 +100,8 @@
         if (!target) return;
         e.preventDefault();
         lenis.scrollTo(target, { offset: -16 });
+        if (location.hash !== id) history.pushState(null, '', id === '#top' ? location.pathname + location.search : id);  // so Back returns to where you were
+        target.setAttribute('tabindex', '-1'); target.focus({ preventScroll: true });   // keyboard users continue from here
       });
     });
   }
@@ -161,7 +175,7 @@
     window.addEventListener('keydown', skip, { once: true });
     window.addEventListener('wheel', skip, { once: true, passive: true });
     window.addEventListener('touchmove', skip, { once: true, passive: true });
-    tl.timeScale(1.6);   // a little quicker, visitors skim
+    tl.timeScale(2);   // a little quicker, visitors skim
     window.__loader = tl;
   } else {
     introTl.play();

@@ -57,9 +57,9 @@
       } else if (n.nodeType === 1) walk(n);
     });
   })(statement);
-  gsap.fromTo(words, { opacity: 0.16 }, {
+  gsap.fromTo(words, { opacity: 0.45 }, {
     opacity: 1, stagger: 0.1, ease: 'none',
-    scrollTrigger: { trigger: statement, start: 'top 82%', end: 'bottom 45%', scrub: true }
+    scrollTrigger: { trigger: statement, start: 'top 82%', end: 'bottom 70%', scrub: true }
   });
 
   // ---------- Simple fade-ups ----------
