@@ -8,6 +8,28 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+  // ---------- Phones: result first, details behind "Read more" (hidden by CSS on bigger screens) ----------
+  $$('.work-card').forEach(function (card, i) {
+    const metric = $('.work-card__metric', card), desc = $('.work-card__desc', card);
+    if (!metric || !desc) return;
+    desc.id = 'work-details-' + (i + 1);
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'work-card__more';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', desc.id);
+    btn.innerHTML = '<span>Read more</span><i aria-hidden="true"></i>';
+    btn.setAttribute('aria-label', 'Read more about ' + $('.work-card__title', card).textContent);
+    metric.after(btn);
+    card.classList.add('can-fold');
+    btn.addEventListener('click', function () {
+      const open = card.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.firstChild.textContent = open ? 'Show less' : 'Read more';
+      btn.setAttribute('aria-label', (open ? 'Show less about ' : 'Read more about ') + $('.work-card__title', card).textContent);
+      if (window.__lenis) window.__lenis.resize();
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();   // the page length changed
+    });
+  });
+
   // ---------- Build the cluster dots (needed even without animation) ----------
   const CENTERS = [{ x: 110, y: 100 }, { x: 315, y: 92 }, { x: 215, y: 205 }];
   const COLORS = ['#3b7bff', '#7fb2ff', '#cfe0ff'];
