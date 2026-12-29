@@ -729,3 +729,111 @@ html.lenis, html.lenis body { height: auto; }
   html.js .avatar img, html.js .waves, html.js .stage__glow { opacity: 1; }
   .status__dot { animation: none; }
 }
+
+/* ############ REDESIGN, 29 Dec 2026: brand-coloured cards, new headline, phone fixes ############ */
+/* ================= CARDS: "Paper", softened, each in its brand's own colour ================= */
+.work-card{--ink:#0a1630;--psub:#d3dcec;--edge:rgba(10,22,48,.12)}
+.work-card:nth-child(1){--bg:#cddbf6;--bg2:#b3c8f0;--sub:#2f3f60;--acc:#1a45c2;--panel:#0a1a40;--pacc:#8fbaff}   /* PerceptiFlow: site blue */
+.work-card:nth-child(2){--bg:#e5ded2;--bg2:#d2c8b8;--sub:#494238;--acc:#8f1f24;--panel:#1b1a19;--pacc:#f0b8a2;--ink:#161615}   /* The Hindu: newsprint + ink */
+.work-card:nth-child(3){--bg:#cde5d1;--bg2:#b0d5b9;--sub:#2c4a36;--acc:#0a6230;--panel:#06301a;--pacc:#8be0a4}   /* Himalaya: leaf green */
+.work-card:nth-child(4){--bg:#d3d0ef;--bg2:#ecc6d8;--sub:#433a5f;--acc:#2e3a82;--panel:#20235a;--pacc:#f59ab9}   /* Manipal Digital: indigo to pink */
+.work-card:nth-child(5){--bg:#f0d2c2;--bg2:#e7b9a8;--sub:#5a352c;--acc:#98192a;--panel:#43101a;--pacc:#ffb36b}   /* ViswaSanthi: maroon + flame */
+.work-card:nth-child(6){--bg:#c6dfe4;--bg2:#a8cdd5;--sub:#28464e;--acc:#00586a;--panel:#072a36;--pacc:#5fe3bf}   /* Yealink teal */
+
+.work-card__inner{color:var(--ink);border-color:var(--edge);background:linear-gradient(150deg,var(--bg) 0%,var(--bg) 30%,var(--bg2) 100%)}
+/* hover light: a soft WHITE glow, so dark text gets easier to read under the mouse, never harder */
+.work-card__inner::before{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.5),transparent 60%)}
+.work-card .mono-text,.work-card__desc,.work-card__metric>span{color:var(--sub)}
+.work-card .work-card__kind,.work-card__metric strong{color:var(--acc)}
+.work-card .tags li{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 22%,transparent);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.work-card__metric{border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.work-card .viz{border-color:color-mix(in srgb,var(--pacc) 18%,transparent);background-color:var(--panel);color:#fff;
+  background-image:radial-gradient(80% 70% at 50% 40%,color-mix(in srgb,var(--pacc) 16%,transparent),transparent 70%),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)}
+.work-card .viz text{fill:#fff}.work-card .viz .t-sub,.work-card .viz .mono-text{fill:var(--psub);color:var(--psub)}
+.flow__lines path,.flow__lines .flow__branch,.strat__lines path{stroke:color-mix(in srgb,var(--pacc) 55%,transparent)}
+.flow__pulses circle{fill:var(--pacc);filter:none}
+.flow__node rect,.strat__in rect{fill:color-mix(in srgb,var(--pacc) 14%,var(--panel));stroke:color-mix(in srgb,var(--pacc) 55%,transparent)}
+.flow__node--ai rect,.strat__hub circle,.ads__bar--post{fill:var(--pacc);stroke:none;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--pacc) 55%,transparent))}
+.work-card .flow__node--ai text,.work-card .strat__hub text{fill:var(--panel);font-weight:700}
+.flow__chip rect,.ads__chip rect,.strat__out rect{fill:color-mix(in srgb,var(--pacc) 12%,transparent);stroke:color-mix(in srgb,var(--pacc) 60%,transparent)}
+.flow__refresh path{stroke:var(--pacc)}
+.clusters__dots circle:nth-child(3n+1){fill:var(--pacc)}.clusters__dots circle:nth-child(3n+2){fill:#fff}.clusters__dots circle:nth-child(3n){fill:color-mix(in srgb,var(--pacc) 50%,var(--panel))}
+.donut__track{stroke:rgba(255,255,255,.14)}.donut__arc{stroke:var(--pacc);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--pacc) 45%,transparent))}
+.venn__a{fill:color-mix(in srgb,var(--pacc) 26%,transparent);stroke:var(--pacc)}.venn__b{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.7)}
+.ads__bar--pre{fill:rgba(255,255,255,.28)}
+.sales__num{background:linear-gradient(180deg,#fff 0%,var(--pacc) 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+.sales__steps::after{background:var(--pacc)}.sales__steps li{color:var(--psub)}.sales__steps li::before{background:var(--pacc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pacc) 22%,transparent)}
+.sales__chips li{color:#fff;border-color:color-mix(in srgb,var(--pacc) 40%,transparent)}
+
+/* ================= COLOUR, SPARINGLY, ELSEWHERE ================= */
+.stats li:nth-child(1) strong{color:#a9ccff}.stats li:nth-child(2) strong{color:#7ff0dc}.stats li:nth-child(3) strong{color:#ffd071}
+.about__statement em:nth-of-type(1){color:#7ff0dc}.about__statement em:nth-of-type(2){color:#a9ccff}.about__statement em:nth-of-type(3){color:#c9b8ff}
+.facts li{border-color:rgba(255,255,255,.2)}.facts li span{color:#2f3f60}.facts li:nth-child(1){background:linear-gradient(150deg,#cddbf6,#b3c8f0)}.facts li:nth-child(1) strong{color:#1a45c2}
+.facts li:nth-child(2){background:linear-gradient(150deg,#d3d0ef,#ecc6d8)}.facts li:nth-child(2) strong{color:#2e3a82}.facts li:nth-child(2) span{color:#433a5f}
+.recog__list li{--r:#a9ccff}.recog__list li:nth-child(2){--r:#7ff0dc}.recog__list li:nth-child(3){--r:#c9b8ff}.recog__list li:nth-child(4){--r:#ffb3d9}.recog__list li:nth-child(5){--r:#ffd071}
+.recog__list li .recog__n{color:var(--r)}.recog__list li::before{background:linear-gradient(90deg,color-mix(in srgb,var(--r) 26%,transparent),transparent)}
+.marquee__track i:nth-of-type(5n+2){background:#7ff0dc;box-shadow:0 0 14px #7ff0dc}.marquee__track i:nth-of-type(5n+3){background:#c9b8ff;box-shadow:0 0 14px #c9b8ff}.marquee__track i:nth-of-type(5n+4){background:#ffb3d9;box-shadow:0 0 14px #ffb3d9}.marquee__track i:nth-of-type(5n){background:#ffd071;box-shadow:0 0 14px #ffd071}
+.contact__stage{background:radial-gradient(46% 50% at 4% 104%,rgba(11,95,102,.75),transparent 70%),radial-gradient(46% 50% at 96% 104%,rgba(74,53,168,.75),transparent 70%),radial-gradient(80% 70% at 50% 110%,#143474 0%,var(--navy) 45%,#050a17 100%)}
+
+/* ================= HERO WORDS ================= */
+.intro .claim{display:block;font-size:clamp(1.55rem,1.98vw,2rem);font-weight:700;line-height:1.14;letter-spacing:-.025em}
+.intro .claim .hl:last-child:not(.in){display:block}
+.intro .support{display:block;margin-top:12px;font-size:1rem;line-height:1.5;font-weight:500;letter-spacing:0;color:#b6c6e4;text-wrap:pretty}
+@media (max-height:900px) and (min-width:901px){.panel{gap:14px;padding:22px}.stats li{padding:8px 0}.stats strong{font-size:1.45rem}.card{padding:16px;gap:4px}.card__role{margin-bottom:8px}.intro{margin-top:2px}.intro .support{margin-top:8px;font-size:.94rem}}
+@media (max-height:740px) and (min-width:901px){.panel{gap:10px;padding:18px 20px}.stats li{padding:5px 0}.card{padding:12px 14px}.intro .support{font-size:.88rem;line-height:1.42}}
+
+/* ================= PHONES ================= */
+@media (max-width:900px){
+  .stage{--pav:min(88vw,500px)}
+  .stage .eyebrow{display:none}
+  .stage .intro{margin:0}
+  .stage .stage__foot{margin-top:-46px;padding-top:46px;gap:20px}
+  .intro .claim{font-size:clamp(1.5rem,7.2vw,3rem)}
+  .intro .support{margin-top:10px;font-size:1rem}
+  .nav{gap:4px;margin:-10px}.nav a{padding:12px 10px}.nav a::after{bottom:8px;left:10px;right:10px}
+  .card__note a,.footer a{display:inline-block;padding:14px 0;margin:-14px 0}
+  .recog__list li{border-left:3px solid var(--r);padding-left:14px}
+  /* bigger words inside the small diagrams */
+  .viz{padding:8px}
+  .viz text,.viz .t-node{font-size:17px;letter-spacing:-.02em}.strat__in text,.strat__out text,.ads__chip text{font-size:15.8px;letter-spacing:-.04em}.viz .t-cap,.flow__refresh{display:none}
+  .viz .t-sub{font-size:16.5px;letter-spacing:-.02em}.flow__chip text,.clusters__labels text{font-size:16.5px;letter-spacing:-.025em}.strat__hub text{font-size:16px}
+  .viz .t-big{font-size:42px}
+}
+/* logos keep their true shape: smaller together, never squeezed */
+.brands__row img{max-width:none;height:calc(var(--h)*var(--ls,1))}
+@media (min-width:901px) and (max-width:1440px){.brands__row{--ls:.84;gap:14px 18px}}
+@media (min-width:901px) and (max-width:1200px){.brands__row{--ls:.66;gap:12px 12px}.brands__row span{font-size:.68rem}.brands__row li{gap:5px}}
+@media (max-width:480px){.brands__row{--ls:.82;gap:16px 14px;justify-content:space-between}}
+@media (max-width:380px){.brands__row{--ls:.72;gap:14px 10px}.brands__row span{font-size:.72rem}.brands__row li{gap:5px}}
+/* phones and tablets: nothing under 12px, and every button big enough for a thumb */
+@media (max-width:900px){.mono-text,.brands__label,.sales__steps li{font-size:12px}}
+@media (max-width:900px),(pointer:coarse){.btn{min-height:46px}.brand{min-height:44px;top:12px}.nav a{display:inline-flex;align-items:center;min-height:44px}}
+/* short phone screens (WhatsApp, Safari with its bars): smaller portrait, so the main button is on the first screen */
+@media (max-width:900px) and (max-height:740px){.stage{--pav:min(74vw,440px);--nfs:min(calc((100vw - 32px)*.34),200px)}.stage .stage__foot{gap:14px}}
+/* phone held sideways: words left, portrait right */
+@media (max-height:500px) and (max-width:960px) and (orientation:landscape){
+  .hero{grid-template-columns:1fr;height:auto}
+  .stage{--nfs:104px;container-type:normal;height:auto;min-height:calc(100svh - 28px);display:flex;flex-direction:column;padding-top:156px}.brand{top:10px;left:16px}.brand__badge{width:36px;height:36px}
+  .name{top:62px;left:18px;font-size:var(--nfs);text-align:left}
+  .avatar{--av:112svh;top:14px;bottom:auto;left:auto;right:0;margin:0}
+  .stage::after{display:none}
+  .stage .stage__foot{position:relative;inset:auto;max-width:58%;margin:0;padding:6px 18px 18px;gap:12px;background:none}
+  .stage .eyebrow{display:none}
+  .intro .claim{font-size:1.5rem}.intro .support{font-size:.95rem;margin-top:6px}
+}
+.work-card__sub{text-wrap:pretty}
+@media (max-width:380px){.cta{gap:8px}.cta .btn{padding-left:16px;padding-right:14px;gap:10px;font-size:.92rem}}
+/* touch screens have no hover: a tap must not leave things lit or shifted */
+@media (hover:none){
+  .brand:hover .brand__badge,.btn:hover .btn__icon,.brands__row li:hover,.recog__list li:hover .recog__title{transform:none}
+  .brands__row li:hover{opacity:.62}.work-card__inner:hover::before{opacity:0}.recog__list li:hover::before{transform:scaleY(0)}
+  .btn--ghost:hover{border-color:var(--line);background:none}.btn:active{transform:scale(.97)}
+}
+/* the cursor dot and ring turn dark on pale cards, so they stay visible */
+html:has(.work-card__inner:hover):not(:has(.viz:hover)) .cursor__dot,html:has(.facts li:hover) .cursor__dot{background:#2563ff}
+html:has(.work-card__inner:hover):not(:has(.viz:hover)) .cursor__ring,html:has(.facts li:hover) .cursor__ring{border-color:rgba(10,22,48,.55)}
+/* small laptops and sideways tablets: larger words in the diagrams */
+@media (min-width:901px) and (max-width:1200px){
+  .viz text,.viz .t-node{font-size:15px}.strat__in text,.strat__out text,.ads__chip text{font-size:14.5px}
+  .viz .t-sub{font-size:12.5px;letter-spacing:0}.flow__chip text,.clusters__labels text,.strat__hub text{font-size:12.5px;letter-spacing:0}.viz .t-big{font-size:40px}
+}

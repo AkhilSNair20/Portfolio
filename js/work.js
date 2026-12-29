@@ -70,9 +70,9 @@
     const cards = $$('.work-card');
     cards.forEach(function (card, i) {
       const next = cards[i + 1]; if (!next) return;
-      const st = { trigger: next, start: 'top bottom', end: 'top ' + (20 + (i + 1) * 14) + 'px', scrub: true };
+      const st = { trigger: next, start: 'top 60%', end: 'top ' + (20 + (i + 1) * 14) + 'px', scrub: true };
       gsap.to($('.work-card__inner', card), { scale: 0.94, ease: 'none', scrollTrigger: st });
-      gsap.to($('.work-card__shade', card), { opacity: 0.55, ease: 'none', scrollTrigger: Object.assign({}, st) });
+      gsap.to($('.work-card__shade', card), { opacity: 0.25, ease: 'none', scrollTrigger: Object.assign({}, st) });
     });
   });
 

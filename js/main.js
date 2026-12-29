@@ -20,6 +20,12 @@
   const waves = window.initWaves ? window.initWaves($('[data-waves]'), { reduce: reduce }) : null;
   window.__waves = waves; // handy for testing
 
+  // Small screens: the headline moves up beside the portrait, so it is on the first screen
+  const small = matchMedia('(max-width: 900px), (max-height: 500px) and (max-width: 960px) and (orientation: landscape)');
+  const placeIntro = function () { if (small.matches) $('.stage__foot').prepend($('.intro')); else $('.stats').before($('.intro')); };
+  placeIntro();
+  if (small.addEventListener) small.addEventListener('change', placeIntro);
+
   // ---------- Reduced motion: calm, fully visible page ----------
   if (reduce) { d.classList.remove('js', 'is-loading'); setupCursor(); return; }
 
@@ -110,6 +116,23 @@
       d.classList.remove('is-loading');
       loader.remove();
       if (lenis) lenis.start();
+      landOnLink();
+    };
+    // Someone arriving on a direct link (/#contact, from the One Shop pages): the page grows while fonts load,
+    // so go to the exact spot once everything is in place, unless they already started scrolling.
+    let touched = false;
+    ['wheel', 'touchmove', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { if (!d.classList.contains('is-loading')) touched = true; }, { passive: true }); });
+    const landOnLink = function () {
+      const target = /^#[\w-]+$/.test(location.hash) && $(location.hash);
+      if (!target) return;
+      const go = function () {
+        if (touched) return;
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+        if (lenis) { lenis.resize(); lenis.scrollTo(target, { offset: -16, immediate: true, force: true }); } else target.scrollIntoView();
+      };
+      go();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+      if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
     };
     const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, onComplete: finish });
     // 1) coin spins in  2) hovers and tilts in the air while the name rises
@@ -137,6 +160,8 @@
     loader.addEventListener('click', skip);
     window.addEventListener('keydown', skip, { once: true });
     window.addEventListener('wheel', skip, { once: true, passive: true });
+    window.addEventListener('touchmove', skip, { once: true, passive: true });
+    tl.timeScale(1.6);   // a little quicker, visitors skim
     window.__loader = tl;
   } else {
     introTl.play();
