@@ -138,7 +138,7 @@
     sales: function (el) {
       const tl = gsap.timeline({ paused: true });
       const num = $('.sales__num', el), counter = { v: 0 }, steps = $('.sales__steps', el);
-      tl.fromTo(counter, { v: 0 }, { v: 70, duration: 1.8, ease: 'power3.out', onUpdate: () => { num.textContent = '₹' + Math.round(counter.v) + 'L'; } })
+      tl.fromTo(counter, { v: 0 }, { v: 50, duration: 1.8, ease: 'power3.out', onUpdate: () => { num.textContent = '₹' + Math.round(counter.v) + 'L+'; } })
         .fromTo(steps, { '--fill': 0 }, { '--fill': 1, duration: 1.6, ease: 'power2.inOut' }, 0.2)
         .fromTo($$('li', steps), { opacity: 0.25 }, { opacity: 1, duration: 0.3, stagger: 0.4 }, 0.2)
         .fromTo($$('.sales__chips li', el), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08 }, 1.2);
